@@ -141,7 +141,7 @@ d.rectangle([960 * S - lw // 2, 770 * S, 960 * S + lw // 2, 770 * S + 4 * S],
             fill=GOLD_LINE + (255,))
 # subtitle
 f_sub = font(41 * S, 500)
-draw_tracked(d, 960 * S, 800 * S, "Custom Ubuntu para sa Kababayan",
+draw_tracked(d, 960 * S, 800 * S, "Para sa Kababayan",
              f_sub, 5 * S, SUBTLE + (255,))
 # maliit na base note
 f_small = font(23 * S, 400)
@@ -177,7 +177,7 @@ svg_wp = f"""<?xml version="1.0" encoding="UTF-8"?>
         font-weight="700" font-size="122" letter-spacing="30" fill="#FFF6E5">KABAYAN</text>
   <rect x="845" y="770" width="230" height="4" fill="#D9A441"/>
   <text x="960" y="845" text-anchor="middle" font-family="Ubuntu, 'DejaVu Sans', sans-serif"
-        font-weight="500" font-size="41" letter-spacing="5" fill="#D9C08A">Custom Ubuntu para sa Kababayan</text>
+        font-weight="500" font-size="41" letter-spacing="5" fill="#D9C08A">Para sa Kababayan</text>
   <text x="960" y="1035" text-anchor="middle" font-family="Ubuntu, 'DejaVu Sans', sans-serif"
         font-size="23" letter-spacing="3" fill="#967CA0">based on Ubuntu 26.04 LTS</text>
 </svg>

@@ -28,6 +28,7 @@ autoinstall:
   timezone: geoip
   # Screens that still appear. Provided values act as their defaults.
   interactive-sections:
+    - timezone
     - identity
     - storage
   # Pre-chosen layout for the interactive storage screen.
