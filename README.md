@@ -1,10 +1,5 @@
 # Kabayan — based on Ubuntu
 
-DRAFT public README — 23 Dec 2026. Not yet published. Final wording for
-Dennis's approval after the test install.
-
----
-
 **Kabayan** is a small set of settings, artwork and a Tagalog guide
 that turns a normal Ubuntu install into a friendlier start for
 Filipinos — especially kababayan in Australia who are new to Linux.
@@ -29,8 +24,8 @@ nag-i-install, at isang PC na puwedeng burahin ang laman.
 2. Gawin itong bootable USB (may gabay sa ubuntu.com).
 3. I-boot ang PC mula sa USB at simulan ang installer.
 4. Pag tinanong ng installer kung may autoinstall file ka, ilagay ang
-   link ng `autoinstall.yaml` mula sa repository na ito.
-   (Maikling link: ilalagay dito bago i-publish.)
+   link ng `autoinstall.yaml` mula sa repository na ito:
+   `https://raw.githubusercontent.com/dship2007-del/kabayan/main/autoinstall.yaml`
 5. Sagutin ang dalawang screen na natitira: ang pangalan/password mo,
    at ang pag-confirm ng disk. Iyon lang — ang iba ay nasagot na.
 6. Sa unang login, kusang mag-aayos ang Kabayan at bubukas ang
@@ -42,8 +37,8 @@ nag-i-install, at isang PC na puwedeng burahin ang laman.
   (Australia — puwede mong palitan), drivers at codecs
 - Sariling wallpaper at logo ng Kabayan
 - Firefox (kasama na sa Ubuntu) at Thunderbird para sa email
-- Tagalog na gabay sa unang bukas
-- Mga shortcut: myGov, Centrelink, Filipino Aussie Tambayan
+- Tagalog na gabay sa unang bukas — nandoon ang mga link sa myGov,
+  Centrelink (Services Australia) at Filipino Aussie Tambayan
 
 ## Ano ang HINDI kasama, at bakit
 

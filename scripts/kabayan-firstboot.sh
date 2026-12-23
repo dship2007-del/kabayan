@@ -11,7 +11,7 @@
 #   - Nothing is sent anywhere. This script only changes this PC.
 
 set -u
-REPO_RAW="https://raw.githubusercontent.com/OWNER/kabayan/main"
+REPO_RAW="https://raw.githubusercontent.com/dship2007-del/kabayan/main"
 FLAG="$HOME/.config/kabayan-firstboot-done"
 [ -f "$FLAG" ] && exit 0
 mkdir -p "$(dirname "$FLAG")" "$HOME/.local/share/kabayan"

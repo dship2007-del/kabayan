@@ -1,8 +1,9 @@
-# Trinity Custom Ubuntu 26.04.1 - autoinstall answers
+# Kabayan — based on Ubuntu: autoinstall answers for the OFFICIAL
+# Ubuntu Desktop installer.
 #
-# The build script (build-iso.sh) copies this file to the ROOT of the
-# custom ISO. The Ubuntu Desktop installer finds autoinstall.yaml at the
-# root of the install media and uses these answers automatically.
+# Kit model: the user downloads Ubuntu from Canonical and points the
+# installer at this file (its raw GitHub URL). The installer uses
+# these answers automatically. Nothing here is a modified Ubuntu.
 #
 # Design goal: FEW CLICKS, NOT a silent wipe.
 #   Pre-answered : language, keyboard, timezone, third-party drivers/codecs,
@@ -48,14 +49,13 @@ autoinstall:
   # and the installer uses the default source automatically.
   # Note: no "identity:" section on purpose - see the NOTE above.
 
-  # --- KIT ADDITION (draft, 23 Dec 2026, UNTESTED) -------------------
+  # --- KIT ADDITION --------------------------------------------------
   # Kit model: the user installs official Ubuntu and points the
   # installer at this file. late-commands fetch the Kabayan first-boot
   # setup script from this repo and arrange for it to run once, at the
-  # user's first login. TODO before public: replace OWNER with the real
-  # GitHub account, and test the whole flow on a stock Ubuntu install.
+  # user's first login.
   late-commands:
-    - curtin in-target --target=/target -- curl -fsSL https://raw.githubusercontent.com/OWNER/kabayan/main/scripts/kabayan-firstboot.sh -o /usr/local/bin/kabayan-firstboot.sh
+    - curtin in-target --target=/target -- curl -fsSL https://raw.githubusercontent.com/dship2007-del/kabayan/main/scripts/kabayan-firstboot.sh -o /usr/local/bin/kabayan-firstboot.sh
     - curtin in-target --target=/target -- chmod +x /usr/local/bin/kabayan-firstboot.sh
     - curtin in-target --target=/target -- mkdir -p /etc/skel/.config/autostart
     - curtin in-target --target=/target -- bash -c 'printf "[Desktop Entry]\nType=Application\nName=Kabayan First Boot\nExec=/usr/local/bin/kabayan-firstboot.sh\nX-GNOME-Autostart-enabled=true\n" > /etc/skel/.config/autostart/kabayan-firstboot.desktop'
