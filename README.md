@@ -1,5 +1,9 @@
 # Kabayan — based on Ubuntu
 
+> **DRAFT — sinusuri pa.** Ang paraan ng pag-install sa gabay na ito
+> ay dumadaan pa sa test ngayon. Ia-update ang mga hakbang base sa
+> resulta. Huwag muna itong gamitin sa PC na may mahahalagang file.
+
 **Kabayan** is a small set of settings, artwork and a Tagalog guide
 that turns a normal Ubuntu install into a friendlier start for
 Filipinos — especially kababayan in Australia who are new to Linux.
