@@ -56,7 +56,37 @@ autoinstall:
   # installer at this file. late-commands fetch the Kabayan first-boot
   # setup script from this repo and arrange for it to run once, at the
   # user's first login.
+  # HARDENED 23 Dec 2026 after the V4 confirmation test: the old
+  # late-commands fetched the script with a single unverified wget,
+  # and one bad network moment delivered a 0-byte file — the whole
+  # first-boot chain died silently while the install said success.
+  # Now the installer writes a small LOADER from this file's own text
+  # (no download at install time, so it cannot arrive empty), and the
+  # loader fetches the real script at first login, with retries and a
+  # non-empty check. The real script still sets its done-flag only on
+  # success, so a failed fetch is retried at the next login.
   late-commands:
-    - curtin in-target --target=/target -- wget -q https://raw.githubusercontent.com/dship2007-del/kabayan/main/scripts/kabayan-firstboot.sh -O /usr/local/bin/kabayan-firstboot.sh
-    - curtin in-target --target=/target -- chmod +x /usr/local/bin/kabayan-firstboot.sh
-    - curtin in-target --target=/target -- bash -c 'printf "[Desktop Entry]\nType=Application\nName=Kabayan First Boot\nExec=/usr/local/bin/kabayan-firstboot.sh\n" > /etc/xdg/autostart/kabayan-firstboot.desktop'
+    - |-
+      cat > /target/usr/local/bin/kabayan-firstboot-loader.sh << 'LOADER_EOF'
+      #!/bin/bash
+      # Kabayan first-boot loader — written by the installer itself.
+      # Fetches the real first-boot script with retries, then runs it.
+      FLAG="$HOME/.config/kabayan-firstboot-done"
+      [ -f "$FLAG" ] && exit 0
+      URL="https://raw.githubusercontent.com/dship2007-del/kabayan/main/scripts/kabayan-firstboot.sh"
+      DIR="$HOME/.local/share/kabayan"
+      mkdir -p "$DIR"
+      for i in 1 2 3 4 5; do
+        if wget -q --tries=2 "$URL" -O "$DIR/firstboot.sh.tmp" && [ -s "$DIR/firstboot.sh.tmp" ]; then
+          mv "$DIR/firstboot.sh.tmp" "$DIR/firstboot.sh"
+          chmod +x "$DIR/firstboot.sh"
+          exec "$DIR/firstboot.sh"
+        fi
+        sleep 10
+      done
+      exit 0
+      LOADER_EOF
+      chmod +x /target/usr/local/bin/kabayan-firstboot-loader.sh
+    - curtin in-target --target=/target -- bash -c 'printf "[Desktop Entry]\nType=Application\nName=Kabayan First Boot\nExec=/usr/local/bin/kabayan-firstboot-loader.sh\n" > /etc/xdg/autostart/kabayan-firstboot.desktop'
+    - test -s /target/usr/local/bin/kabayan-firstboot-loader.sh && test -s /target/etc/xdg/autostart/kabayan-firstboot.desktop
+    - sync
