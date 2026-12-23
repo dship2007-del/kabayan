@@ -6,8 +6,8 @@ Filipinos — especially kababayan in Australia who are new to Linux.
 
 Kabayan is **not** a modified Ubuntu download. You download Ubuntu
 yourself, from Canonical. Kabayan is only the list of instructions
-(the `autoinstall.yaml` in this repository), our own wallpaper and
-logo, and our own scripts.
+(the `user-data` and `autoinstall.yaml` in this repository), our own
+wallpaper, and our own scripts.
 
 > Kabayan is a community project by Dennis Levanza & Trinity.
 > We are not connected to, or endorsed by, Canonical or Ubuntu.
@@ -24,10 +24,16 @@ nag-i-install, at isang PC na puwedeng burahin ang laman.
 
 1. I-download ang Ubuntu Desktop mula sa **ubuntu.com**.
 2. Gawin itong bootable USB (may gabay sa ubuntu.com).
-3. I-boot ang PC mula sa USB at simulan ang installer.
-4. Pag tinanong ng installer kung may autoinstall file ka, ilagay ang
-   link ng `autoinstall.yaml` mula sa repository na ito:
-   `https://raw.githubusercontent.com/dship2007-del/kabayan/main/autoinstall.yaml`
+3. I-boot ang PC mula sa USB. Sa boot menu ("Try or Install Ubuntu"),
+   **huwag munang pindutin ang Enter** — pindutin ang **e** para
+   ma-edit ang linya.
+4. Sa dulo ng linyang nagsisimula sa `linux`, idagdag ito (may isang
+   space bago ang `autoinstall`):
+
+   `autoinstall ds=nocloud-net;s=https://raw.githubusercontent.com/dship2007-del/kabayan/main/`
+
+   Pagkatapos ay pindutin ang **Ctrl+X** para magpatuloy ang boot.
+   Kukunin ng installer ang mga sagot ng Kabayan mula sa link na iyon.
 5. Sagutin ang dalawang screen na natitira: ang pangalan/password mo,
    at ang pag-confirm ng disk. Iyon lang — ang iba ay nasagot na.
 6. Sa unang login, kusang mag-aayos ang Kabayan at bubukas ang
