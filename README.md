@@ -1,8 +1,8 @@
 # Kabayan — based on Ubuntu
 
-> **DRAFT — sinusuri pa.** Ang paraan ng pag-install sa gabay na ito
-> ay dumadaan pa sa test ngayon. Ia-update ang mga hakbang base sa
-> resulta. Huwag muna itong gamitin sa PC na may mahahalagang file.
+> **DRAFT — sinusuri pa.** Ang kit na ito ay dumadaan pa sa test.
+> Ia-update ang gabay na ito base sa resulta. Huwag muna itong
+> gamitin sa PC na may mahahalagang file.
 
 **Kabayan** is a small set of settings, artwork and a Tagalog guide
 that turns a normal Ubuntu install into a friendlier start for
@@ -28,20 +28,30 @@ nag-i-install, at isang PC na puwedeng burahin ang laman.
 
 1. I-download ang Ubuntu Desktop mula sa **ubuntu.com**.
 2. Gawin itong bootable USB (may gabay sa ubuntu.com).
-3. I-boot ang PC mula sa USB. Sa boot menu ("Try or Install Ubuntu"),
-   **huwag munang pindutin ang Enter** — pindutin ang **e** para
-   ma-edit ang linya.
-4. Sa dulo ng linyang nagsisimula sa `linux`, idagdag ito (may isang
-   space bago ang `autoinstall`):
+3. I-boot ang PC mula sa USB at simulan ang installer. Sagutin ang
+   mga unang screen (wika, keyboard) at **kumonekta sa internet.**
+   Kung may alok na i-update ang installer, puwede mo muna itong
+   i-skip.
+4. Piliin ang **Install Ubuntu**.
+5. Sa **"Type of installation"**, piliin ang
+   **"Automated with autoinstall file"**.
+6. Ilagay ang link na ito, tapos pindutin ang **Import**:
 
-   `autoinstall ds=nocloud-net;s=https://raw.githubusercontent.com/dship2007-del/kabayan/main/`
+   `https://raw.githubusercontent.com/dship2007-del/kabayan/main/autoinstall.yaml`
 
-   Pagkatapos ay pindutin ang **Ctrl+X** para magpatuloy ang boot.
-   Kukunin ng installer ang mga sagot ng Kabayan mula sa link na iyon.
-5. Sagutin ang dalawang screen na natitira: ang pangalan/password mo,
+7. Sagutin ang dalawang screen na natitira: ang pangalan/password mo,
    at ang pag-confirm ng disk. Iyon lang — ang iba ay nasagot na.
-6. Sa unang login, kusang mag-aayos ang Kabayan at bubukas ang
+8. Sa unang login, kusang mag-aayos ang Kabayan at bubukas ang
    Tagalog na gabay.
+
+### Reserbang paraan (kung walang "Automated" na pagpipilian)
+
+Sa boot menu ("Try or Install Ubuntu"), **huwag munang pindutin ang
+Enter** — pindutin ang **e** para ma-edit ang linya. Sa dulo ng
+linyang nagsisimula sa `linux`, idagdag ito (may isang space bago
+ang `autoinstall`), tapos pindutin ang **Ctrl+X**:
+
+`autoinstall ds=nocloud-net;s=https://raw.githubusercontent.com/dship2007-del/kabayan/main/`
 
 ## Ano ang kasama
 

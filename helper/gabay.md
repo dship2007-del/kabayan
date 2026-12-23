@@ -1,7 +1,7 @@
 # Maligayang pagdating sa Kabayan!
 
-DRAFT — 23 Dec 2026, hindi pa nasusubukan. Tagalog guide na bubuksan ng
-first-boot helper sa unang login ng user.
+Tagalog guide na bubuksan ng first-boot helper sa unang login ng user.
+(Nasubukan na sa test install, 23 Dec 2026.)
 
 ## Ano ang Kabayan?
 

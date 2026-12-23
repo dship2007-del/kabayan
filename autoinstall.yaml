@@ -41,6 +41,11 @@ autoinstall:
     install: true
   codecs:
     install: true
+  # Extra apps beyond the stock "Default" set (which has Firefox
+  # but NOT Thunderbird on 26.04.1 — verified by the kit test,
+  # 23 Dec 2026). Thunderbird is Kabayan's email app; it is a snap.
+  snaps:
+    - name: thunderbird
   # Note: no "source:" section on purpose - the official ISO's
   # default install source is used.
   # Note: no "identity:" section on purpose - see the NOTE above.
