@@ -25,7 +25,7 @@ autoinstall:
   locale: en_AU.UTF-8
   keyboard:
     layout: us
-  timezone: Australia/Perth
+  timezone: geoip
   # Screens that still appear. Provided values act as their defaults.
   interactive-sections:
     - identity
@@ -41,12 +41,8 @@ autoinstall:
     install: true
   codecs:
     install: true
-  # Belt and braces: timezone also passed as cloud-init user-data.
-  user-data:
-    timezone: Australia/Perth
-  # Note: no "source:" section on purpose - the custom ISO carries a
-  # single install source (the merged image with Firefox/Thunderbird/Tailscale/SSH),
-  # and the installer uses the default source automatically.
+  # Note: no "source:" section on purpose - the official ISO's
+  # default install source is used.
   # Note: no "identity:" section on purpose - see the NOTE above.
 
   # --- KIT ADDITION --------------------------------------------------
@@ -55,7 +51,6 @@ autoinstall:
   # setup script from this repo and arrange for it to run once, at the
   # user's first login.
   late-commands:
-    - curtin in-target --target=/target -- curl -fsSL https://raw.githubusercontent.com/dship2007-del/kabayan/main/scripts/kabayan-firstboot.sh -o /usr/local/bin/kabayan-firstboot.sh
+    - curtin in-target --target=/target -- wget -q https://raw.githubusercontent.com/dship2007-del/kabayan/main/scripts/kabayan-firstboot.sh -O /usr/local/bin/kabayan-firstboot.sh
     - curtin in-target --target=/target -- chmod +x /usr/local/bin/kabayan-firstboot.sh
-    - curtin in-target --target=/target -- mkdir -p /etc/skel/.config/autostart
-    - curtin in-target --target=/target -- bash -c 'printf "[Desktop Entry]\nType=Application\nName=Kabayan First Boot\nExec=/usr/local/bin/kabayan-firstboot.sh\nX-GNOME-Autostart-enabled=true\n" > /etc/skel/.config/autostart/kabayan-firstboot.desktop'
+    - curtin in-target --target=/target -- bash -c 'printf "[Desktop Entry]\nType=Application\nName=Kabayan First Boot\nExec=/usr/local/bin/kabayan-firstboot.sh\n" > /etc/xdg/autostart/kabayan-firstboot.desktop'

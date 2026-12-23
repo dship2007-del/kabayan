@@ -18,7 +18,9 @@ logo, and our own scripts.
 
 Kailangan: isang USB stick (8 GB o mas malaki), internet habang
 nag-i-install, at isang PC na puwedeng burahin ang laman.
-**Babala: mabubura ang buong disk. Mag-backup muna ng mga file mo.**
+
+> **BABALA: Mabubura ang buong laman ng disk ng PC na ito.
+> Mag-backup muna ng mga file mo bago magsimula.**
 
 1. I-download ang Ubuntu Desktop mula sa **ubuntu.com**.
 2. Gawin itong bootable USB (may gabay sa ubuntu.com).
@@ -34,18 +36,19 @@ nag-i-install, at isang PC na puwedeng burahin ang laman.
 ## Ano ang kasama
 
 - Mga sagot na handa na: wika (English AU), keyboard, oras
-  (Australia — puwede mong palitan), drivers at codecs
-- Sariling wallpaper at logo ng Kabayan
+  (kusang pipiliin base sa lokasyon mo — puwede mong palitan),
+  drivers at codecs
+- Sariling wallpaper ng Kabayan
 - Firefox (kasama na sa Ubuntu) at Thunderbird para sa email
 - Tagalog na gabay sa unang bukas — nandoon ang mga link sa myGov,
   Centrelink (Services Australia) at Filipino Aussie Tambayan
 
 ## Ano ang HINDI kasama, at bakit
 
-- **SSH at Tailscale ay naka-OFF.** Kailangan lang ang remote access
-  kung may kilala kang tutulong sa iyo nang malayuan. Sa unang bukas,
-  tatanungin ka ng helper — at "hindi" ang ligtas na sagot kung hindi
-  mo ito kilala.
+- **SSH at Tailscale ay hindi kasama at hindi ini-install.**
+  Kailangan lang ang remote access kung may kilala kang tutulong sa
+  iyo nang malayuan. Kung kakailanganin mo iyon balang araw, hiwalay
+  itong ise-setup nang may gabay — hindi ito kusang bubuksan.
 - Walang password sa kahit anong file dito. Ang password mo ay ikaw
   ang gagawa, sa installer mismo.
 
