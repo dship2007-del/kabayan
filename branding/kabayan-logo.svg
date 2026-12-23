@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kabayan logo lockup - source. Transparent background, para sa dark na ibabaw. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE066"/>
+      <stop offset="0.55" stop-color="#FCD116"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <polygon points="496.0,122.2 480.0,29.0 464.0,122.2" fill="url(#gold)"/>
+  <polygon points="549.9,157.8 604.5,80.5 527.2,135.1" fill="url(#gold)"/>
+  <polygon points="562.8,221.0 656.0,205.0 562.8,189.0" fill="url(#gold)"/>
+  <polygon points="527.2,274.9 604.5,329.5 549.9,252.2" fill="url(#gold)"/>
+  <polygon points="464.0,287.8 480.0,381.0 496.0,287.8" fill="url(#gold)"/>
+  <polygon points="410.1,252.2 355.5,329.5 432.8,274.9" fill="url(#gold)"/>
+  <polygon points="397.2,189.0 304.0,205.0 397.2,221.0" fill="url(#gold)"/>
+  <polygon points="432.8,135.1 355.5,80.5 410.1,157.8" fill="url(#gold)"/>
+  <circle cx="480" cy="205" r="92" fill="url(#gold)"/>
+  <circle cx="480" cy="205" r="66.2" fill="none" stroke="#B86E0A" stroke-width="4.1"/>
+  <text x="480" y="490" text-anchor="middle" font-family="Ubuntu, 'DejaVu Sans', sans-serif"
+        font-weight="700" font-size="118" letter-spacing="22" fill="#FFF6E5">KABAYAN</text>
+  <rect x="390" y="545" width="180" height="4" fill="#D9A441"/>
+</svg>

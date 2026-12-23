@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Kabayan
+Description=Kabayan splash - Philippine sun and KABAYAN wordmark on deep aubergine, with a gold progress bar. Part of the Kabayan custom Ubuntu (based on Ubuntu 26.04).
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kabayan
+ScriptFile=/usr/share/plymouth/themes/kabayan/kabayan.script

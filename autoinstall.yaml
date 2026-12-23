@@ -1,0 +1,61 @@
+# Trinity Custom Ubuntu 26.04.1 - autoinstall answers
+#
+# The build script (build-iso.sh) copies this file to the ROOT of the
+# custom ISO. The Ubuntu Desktop installer finds autoinstall.yaml at the
+# root of the install media and uses these answers automatically.
+#
+# Design goal: FEW CLICKS, NOT a silent wipe.
+#   Pre-answered : language, keyboard, timezone, third-party drivers/codecs,
+#                  and the storage LAYOUT default (whole disk, "direct").
+#   Left to click: identity  -> your name, username and password
+#                  storage   -> pick/confirm the disk and confirm the erase
+# Nothing installs until those two screens are confirmed by a human.
+#
+# NOTE (natutunan sa QEMU test, 22 Dec 2026): HUWAG maglagay ng identity
+# section na may empty values dito. Bina-validate ng subiquity ang
+# section kahit interactive ito, at ang empty username ay nagiging
+# "AutoinstallError: Username contains invalid characters" - hindi
+# tutuloy ang installer. Kapag wala ang section, ang interactive
+# identity screen ang magtatanong, gaya ng plano.
+autoinstall:
+  kernel:
+    package: linux-generic-hwe-26.04
+  version: 1
+  locale: en_AU.UTF-8
+  keyboard:
+    layout: us
+  timezone: Australia/Perth
+  # Screens that still appear. Provided values act as their defaults.
+  interactive-sections:
+    - identity
+    - storage
+  # Pre-chosen layout for the interactive storage screen.
+  # "direct" = whole disk, one partition, swap file, no LVM.
+  # The installer still shows the disk screen and asks to confirm.
+  storage:
+    layout:
+      name: direct
+  # Same as ticking the two boxes in the normal installer.
+  drivers:
+    install: true
+  codecs:
+    install: true
+  # Belt and braces: timezone also passed as cloud-init user-data.
+  user-data:
+    timezone: Australia/Perth
+  # Note: no "source:" section on purpose - the custom ISO carries a
+  # single install source (the merged image with Firefox/Thunderbird/Tailscale/SSH),
+  # and the installer uses the default source automatically.
+  # Note: no "identity:" section on purpose - see the NOTE above.
+
+  # --- KIT ADDITION (draft, 23 Dec 2026, UNTESTED) -------------------
+  # Kit model: the user installs official Ubuntu and points the
+  # installer at this file. late-commands fetch the Kabayan first-boot
+  # setup script from this repo and arrange for it to run once, at the
+  # user's first login. TODO before public: replace OWNER with the real
+  # GitHub account, and test the whole flow on a stock Ubuntu install.
+  late-commands:
+    - curtin in-target --target=/target -- curl -fsSL https://raw.githubusercontent.com/OWNER/kabayan/main/scripts/kabayan-firstboot.sh -o /usr/local/bin/kabayan-firstboot.sh
+    - curtin in-target --target=/target -- chmod +x /usr/local/bin/kabayan-firstboot.sh
+    - curtin in-target --target=/target -- mkdir -p /etc/skel/.config/autostart
+    - curtin in-target --target=/target -- bash -c 'printf "[Desktop Entry]\nType=Application\nName=Kabayan First Boot\nExec=/usr/local/bin/kabayan-firstboot.sh\nX-GNOME-Autostart-enabled=true\n" > /etc/skel/.config/autostart/kabayan-firstboot.desktop'

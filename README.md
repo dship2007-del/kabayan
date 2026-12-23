@@ -1,0 +1,66 @@
+# Kabayan — based on Ubuntu
+
+DRAFT public README — 23 Dec 2026. Not yet published. Final wording for
+Dennis's approval after the test install.
+
+---
+
+**Kabayan** is a small set of settings, artwork and a Tagalog guide
+that turns a normal Ubuntu install into a friendlier start for
+Filipinos — especially kababayan in Australia who are new to Linux.
+
+Kabayan is **not** a modified Ubuntu download. You download Ubuntu
+yourself, from Canonical. Kabayan is only the list of instructions
+(the `autoinstall.yaml` in this repository), our own wallpaper and
+logo, and our own scripts.
+
+> Kabayan is a community project by Dennis Levanza & Trinity.
+> We are not connected to, or endorsed by, Canonical or Ubuntu.
+> Almost everything in Ubuntu is open source; it also includes some
+> proprietary firmware and drivers so your hardware works.
+
+## Paano mag-install (how to install)
+
+Kailangan: isang USB stick (8 GB o mas malaki), internet habang
+nag-i-install, at isang PC na puwedeng burahin ang laman.
+**Babala: mabubura ang buong disk. Mag-backup muna ng mga file mo.**
+
+1. I-download ang Ubuntu Desktop mula sa **ubuntu.com**.
+2. Gawin itong bootable USB (may gabay sa ubuntu.com).
+3. I-boot ang PC mula sa USB at simulan ang installer.
+4. Pag tinanong ng installer kung may autoinstall file ka, ilagay ang
+   link ng `autoinstall.yaml` mula sa repository na ito.
+   (Maikling link: ilalagay dito bago i-publish.)
+5. Sagutin ang dalawang screen na natitira: ang pangalan/password mo,
+   at ang pag-confirm ng disk. Iyon lang — ang iba ay nasagot na.
+6. Sa unang login, kusang mag-aayos ang Kabayan at bubukas ang
+   Tagalog na gabay.
+
+## Ano ang kasama
+
+- Mga sagot na handa na: wika (English AU), keyboard, oras
+  (Australia — puwede mong palitan), drivers at codecs
+- Sariling wallpaper at logo ng Kabayan
+- Firefox (kasama na sa Ubuntu) at Thunderbird para sa email
+- Tagalog na gabay sa unang bukas
+- Mga shortcut: myGov, Centrelink, Filipino Aussie Tambayan
+
+## Ano ang HINDI kasama, at bakit
+
+- **SSH at Tailscale ay naka-OFF.** Kailangan lang ang remote access
+  kung may kilala kang tutulong sa iyo nang malayuan. Sa unang bukas,
+  tatanungin ka ng helper — at "hindi" ang ligtas na sagot kung hindi
+  mo ito kilala.
+- Walang password sa kahit anong file dito. Ang password mo ay ikaw
+  ang gagawa, sa installer mismo.
+
+## Sino ang gumawa
+
+Gawa ni **Dennis Levanza & Trinity** — isang Filipino mechanical
+fitter sa Perth at ang kanyang AI partner — para sa mga kababayang
+nagsisimula at nahihirapan, bilang patunay na hindi kailangang IT ang
+trabaho mo para makabuo ng isang bagay, kung susundin mo ang puso mo
+at ang pangarap mo.
+
+Mga iba pa naming ginawa: Filipino Aussie Tambayan, Pat's Housing
+Guide, KaTeller.
