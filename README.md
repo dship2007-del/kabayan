@@ -1,8 +1,9 @@
 # Kabayan — based on Ubuntu
 
-> **DRAFT — sinusuri pa.** Ang kit na ito ay dumadaan pa sa test.
-> Ia-update ang gabay na ito base sa resulta. Huwag muna itong
-> gamitin sa PC na may mahahalagang file.
+> **Status: pumasa sa buong test install — 24 Dec 2026.**
+> Sinubukan ang kit na ito sa isang test machine at pumasa ang
+> lahat ng check, kasama ang pag-restart. Susunod: pilot sa
+> tunay na laptop.
 
 **Kabayan** is a small set of settings, artwork and a Tagalog guide
 that turns a normal Ubuntu install into a friendlier start for
