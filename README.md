@@ -38,7 +38,11 @@ nag-i-install, at isang PC na puwedeng burahin ang laman.
    **"Automated with autoinstall file"**.
 6. Ilagay ang link na ito, tapos pindutin ang **Import**:
 
-   `https://raw.githubusercontent.com/dship2007-del/kabayan/main/autoinstall.yaml`
+   `https://askkabayan.com/k/autoinstall.yaml`
+
+   (Maikling link ito na papunta rin sa parehong file. Kung sakaling
+   ayaw itong tanggapin ng installer, gamitin ang mahabang anyo ng
+   parehong link: `https://raw.githubusercontent.com/dship2007-del/kabayan/main/autoinstall.yaml`)
 
 7. Sagutin ang dalawang screen na natitira: ang pangalan/password mo,
    at ang pag-confirm ng disk. Iyon lang — ang iba ay nasagot na.
